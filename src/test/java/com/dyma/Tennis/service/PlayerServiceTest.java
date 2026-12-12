@@ -4,6 +4,7 @@ import com.dyma.Tennis.PlayerNotFoundException;
 import com.dyma.Tennis.data.PlayerRepository;
 import com.dyma.Tennis.Player;
 import com.dyma.Tennis.data.PlayerEntityList;
+import com.dyma.Tennis.services.PlayerDataRetrievalException;
 import com.dyma.Tennis.services.PlayerService;
 import org.assertj.core.api.Assertions;
 import org.junit.jupiter.api.BeforeEach;
@@ -11,6 +12,7 @@ import org.junit.jupiter.api.Test;
 import org.mockito.Mock;
 import org.mockito.Mockito;
 import org.mockito.MockitoAnnotations;
+import org.springframework.dao.DataRetrievalFailureException;
 
 import java.util.List;
 import java.util.Optional;
@@ -39,6 +41,19 @@ public class PlayerServiceTest {
                 .extracting("lastName")
                 .containsExactly("Nadal", "Djokovic", "Federer", "Murray");
 
+    }
+
+    @Test
+    public void shouldFailReturnPlayersRanking_whenDataAccessExceptionOccurs(){
+        // Given
+        Mockito.when(playerRepository.findAll()).thenThrow(new DataRetrievalFailureException("Data access error"));
+
+        // When / Then
+        Exception exception = org.junit.jupiter.api.Assertions.assertThrows(PlayerDataRetrievalException.class, () -> {
+            playerService.getAllPlayers();
+        });
+
+        Assertions.assertThat(exception.getMessage()).isEqualTo("Could not retrieve Player Data");
     }
 
     @Test

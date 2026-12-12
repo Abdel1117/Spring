@@ -3,6 +3,9 @@ package com.dyma.Tennis.web;
 import java.util.HashMap;
 import java.util.Map;
 import java.util.NoSuchElementException;
+import com.dyma.Tennis.services.PlayerAlreadyExistsException;
+import com.dyma.Tennis.services.PlayerDataRetrievalException;
+import com.dyma.Tennis.PlayerNotFoundException;
 
 import org.springframework.http.HttpStatus;
 import org.springframework.validation.FieldError;
@@ -11,7 +14,6 @@ import org.springframework.web.bind.annotation.ExceptionHandler;
 import org.springframework.web.bind.annotation.ResponseStatus;
 import org.springframework.web.bind.annotation.RestControllerAdvice;
 
-import com.dyma.Tennis.PlayerNotFoundException;
 
 @RestControllerAdvice
 public class PlayerControllerErrorHandler {
@@ -33,4 +35,18 @@ public class PlayerControllerErrorHandler {
         });
         return errors;
     }
+    @ExceptionHandler(PlayerAlreadyExistsException.class)
+    @ResponseStatus(HttpStatus.BAD_REQUEST)
+    public Error handlePlayerAlreadyExistsException(PlayerAlreadyExistsException ex) {
+        return new Error(ex.getMessage());
+    }
+
+
+    @ExceptionHandler(PlayerDataRetrievalException.class)
+    @ResponseStatus(HttpStatus.INTERNAL_SERVER_ERROR)
+    public Error handlePlayerAlreadyExistsException(PlayerDataRetrievalException ex){
+        return new Error(ex.getMessage());
+
+    }
+
 }
