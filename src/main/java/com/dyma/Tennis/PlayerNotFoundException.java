@@ -1,7 +1,9 @@
 package com.dyma.Tennis;
 
+import java.util.UUID;
+
 public class PlayerNotFoundException extends RuntimeException {
-    public PlayerNotFoundException(String lastName) {
-        super("Player with last name " + lastName + " could not be found.");
+    public PlayerNotFoundException(UUID identifier) {
+        super("Player with identifier " + identifier + " could not be found.");
     }
 }

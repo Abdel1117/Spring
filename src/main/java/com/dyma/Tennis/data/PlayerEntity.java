@@ -3,6 +3,7 @@ package com.dyma.Tennis.data;
 import jakarta.persistence.*;
 
 import java.time.LocalDate;
+import java.util.UUID;
 
 @Entity
 @Table(name = "player", schema = "public")
@@ -12,6 +13,9 @@ public class PlayerEntity {
     @GeneratedValue(strategy = GenerationType.IDENTITY)
     @Column(name = "id")
     private Long id;
+
+    @Column(name="identifier", nullable = false, unique = true)
+    private UUID identifier;
 
     @Column(name = "last_name", length = 50, nullable = false)
     private String lastName;
@@ -31,7 +35,18 @@ public class PlayerEntity {
     public PlayerEntity() {
     }
 
-    public PlayerEntity(String lastName, String firstName, LocalDate birthDate, Integer points, Integer rank) {
+    public PlayerEntity(UUID identifier,  String lastName, String firstName, LocalDate birthDate, Integer points, Integer rank) {
+        this.identifier = identifier;
+        this.lastName = lastName;
+        this.firstName = firstName;
+        this.birthDate = birthDate;
+        this.points = points;
+        this.rank = rank;
+    }
+
+    public PlayerEntity(Long id, UUID identifier,  String lastName, String firstName, LocalDate birthDate, Integer points, Integer rank) {
+        this.id = id;
+        this.identifier = identifier;
         this.lastName = lastName;
         this.firstName = firstName;
         this.birthDate = birthDate;
@@ -43,6 +58,12 @@ public class PlayerEntity {
         return lastName;
     }
 
+    public void setLasName(String lastName){
+        this.lastName = lastName;
+    }
+    public Long getId() {
+        return id;
+    }
 
     public String getFirstName() {
         return firstName;
@@ -74,5 +95,13 @@ public class PlayerEntity {
 
     public void setRank(Integer rank) {
         this.rank = rank;
+    }
+
+    public UUID getIdentifier() {
+        return identifier;
+    }
+
+    public void setIdentifier(UUID identifier) {
+        this.identifier = identifier;
     }
 }
